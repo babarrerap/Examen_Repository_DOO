@@ -2,7 +2,7 @@ package com.example.examen_doo.model;
 
 import java.util.List;
 
-public class Pedido {
+public abstract class Pedido {
 
     public static final List<String> SABORES = List.of("Vainilla", "Chocolate", "Limón", "Zanahoria");
     public static final List<String> ESTADOS = List.of("Recibido", "En preparación", "Listo", "Entregado");
