@@ -51,7 +51,7 @@ public class Torta extends Pedido implements Refrigerable{
     public int calcularPrecio() {
         int precio = porciones * 3000;
         if (decoracionPersonalizada) {
-            precio += 2000;
+            precio += porciones * 1500;
         }
         return precio;
     }
