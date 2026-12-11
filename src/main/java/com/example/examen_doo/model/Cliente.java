@@ -85,7 +85,7 @@ public class Cliente {
     public int calcularTotal() {
         int total = 0;
         for (Pedido p : pedidos) {
-            total += p.calcularPrecio();
+            total += p.getPrecioFinal();
         }
         return total;
     }

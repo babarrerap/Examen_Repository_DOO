@@ -7,11 +7,14 @@ public abstract class Pedido {
     public static final List<String> SABORES = List.of("Vainilla", "Chocolate", "Limón", "Zanahoria");
     public static final List<String> ESTADOS = List.of("Recibido", "En preparación", "Listo", "Entregado");
 
+    public static final int DESCUENTO_CUPON = 10;
+
     private final String codigo;
     private String saborBase;
     private String observaciones;
     private String estado;
     private Cliente cliente;
+    private boolean cuponDescuento;
 
     public Pedido(String codigo, char prefijo, String saborBase, String observaciones, Cliente cliente) {
         if (codigo == null || !codigo.trim().toUpperCase().matches(prefijo + "\\d{4}")) {
@@ -22,21 +25,28 @@ public abstract class Pedido {
         setSaborBase(saborBase);
         setObservaciones(observaciones);
         setCliente(cliente);
-        this.estado = ESTADOS.get(0); // se registra en el primer estado
+        this.estado = ESTADOS.get(0); // Se registra en el primer estado
     }
 
-    // Cada tipo de pedido calcula su precio a su manera
+    // Cada tipo de pedido calcula su precio
     public abstract int calcularPrecio();
 
     public abstract String getTipo();
 
-    // Sobrecarga: mismo nombre, distintos parámetros
+    // Descuento
     public int calcularPrecio(int porcentajeDescuento) {
         if (porcentajeDescuento < 0 || porcentajeDescuento > 100) {
             throw new IllegalArgumentException("El descuento debe estar entre 0 y 100 %.");
         }
         int base = calcularPrecio();
         return base - base * porcentajeDescuento / 100;
+    }
+
+    public int getPrecioFinal() {
+        if (cuponDescuento) {
+            return calcularPrecio(DESCUENTO_CUPON);
+        }
+        return calcularPrecio();
     }
 
     public void avanzarEstado() {
@@ -47,7 +57,7 @@ public abstract class Pedido {
         estado = ESTADOS.get(posicion + 1);
     }
 
-    // El código NO tiene setter: no se puede modificar
+    // código no se puede modificar
     public String getCodigo() {
         return codigo;
     }
@@ -97,9 +107,16 @@ public abstract class Pedido {
         this.cliente = cliente;
     }
 
+    public boolean isCuponDescuento() {
+        return cuponDescuento;
+    }
+
+    public void setCuponDescuento(boolean cuponDescuento) {
+        this.cuponDescuento = cuponDescuento;
+    }
+
     @Override
     public String toString() {
         return codigo + " - " + getTipo() + " (" + estado + ")";
     }
-
 }
