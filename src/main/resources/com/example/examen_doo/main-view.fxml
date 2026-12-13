@@ -34,13 +34,15 @@
                 <ComboBox fx:id="cmbSabor" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                 <Label text="Observaciones:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
                 <TextField fx:id="txtObservaciones" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                <Label text="RUT cliente:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
-                <TextField fx:id="txtRut" promptText="12345678-9" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-                <Label text="Nombre cliente:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
-                <TextField fx:id="txtNombreCliente" GridPane.columnIndex="1" GridPane.rowIndex="5" />
-                <Label text="Teléfono:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
-                <TextField fx:id="txtTelefono" promptText="9 dígitos" GridPane.columnIndex="1" GridPane.rowIndex="6" />
-                <CheckBox fx:id="chkCupon" text="Cupón de descuento (10%)" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                <Label text="Estado:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                <ComboBox fx:id="cmbEstado" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                <Label text="RUT cliente:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                <TextField fx:id="txtRut" promptText="12345678-9" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                <Label text="Nombre cliente:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                <TextField fx:id="txtNombreCliente" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                <Label text="Teléfono:" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+                <TextField fx:id="txtTelefono" promptText="9 dígitos" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                <CheckBox fx:id="chkCupon" text="Cupón de descuento (10%)" GridPane.columnIndex="1" GridPane.rowIndex="8" />
             </GridPane>
             <HBox spacing="10.0">
                 <TitledPane fx:id="panelTorta" animated="false" collapsible="false" disable="true" maxWidth="Infinity" text="Datos de la torta" HBox.hgrow="ALWAYS">
@@ -95,8 +97,9 @@
                     <TableColumn fx:id="colPrecio" prefWidth="100.0" text="Precio" />
                 </columns>
             </TableView>
-            <HBox>
+            <HBox spacing="10.0">
                 <Button fx:id="btnEliminar" onAction="#eliminar" text="Eliminar" />
+                <Button fx:id="btnAvanzarEstado" onAction="#avanzarEstado" text="Avanzar estado" />
             </HBox>
         </VBox>
     </HBox>
