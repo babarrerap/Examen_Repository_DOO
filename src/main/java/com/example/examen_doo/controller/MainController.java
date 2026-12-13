@@ -29,6 +29,7 @@ public class MainController {
     @FXML private TextField txtCodigo;
     @FXML private ComboBox<String> cmbSabor;
     @FXML private TextField txtObservaciones;
+    @FXML private ComboBox<String> cmbEstado;
     @FXML private TextField txtRut;
     @FXML private TextField txtNombreCliente;
     @FXML private TextField txtTelefono;
@@ -61,6 +62,8 @@ public class MainController {
     private void initialize() {
         configurarCombo(cmbTipo, List.of("Torta", "Cupcakes"));
         configurarCombo(cmbSabor, Pedido.SABORES);
+        configurarCombo(cmbEstado, Pedido.ESTADOS);
+        cmbEstado.setValue(Pedido.ESTADOS.get(0));
         configurarCombo(cmbRelleno, Torta.RELLENOS);
         configurarCombo(cmbCobertura, Cupcake.COBERTURAS);
 
@@ -105,6 +108,7 @@ public class MainController {
                         cliente, numero(txtUnidades, "Unidades"), cmbCobertura.getValue(),
                         chkConRelleno.isSelected());
             }
+            pedido.setEstado(cmbEstado.getValue());
             pedido.setCuponDescuento(chkCupon.isSelected());
         } catch (IllegalArgumentException e) {
             mostrar(e.getMessage(), "red");
@@ -149,6 +153,51 @@ public class MainController {
         }
     }
 
+    @FXML
+    private void avanzarEstado() {
+        Pedido pedido = tblPedidos.getSelectionModel().getSelectedItem();
+        if (pedido == null) {
+            mostrar("Debe seleccionar un pedido de la tabla para avanzar su estado.", "orange");
+            return;
+        }
+
+        String estadoAnterior = pedido.getEstado();
+        try {
+            pedido.avanzarEstado();
+        } catch (IllegalArgumentException e) {
+            mostrar(e.getMessage(), "orange");
+            return;
+        }
+
+        try {
+            if (!repository.actualizarEstado(pedido.getCodigo(), pedido.getEstado())) {
+                pedido.setEstado(estadoAnterior);
+                mostrar("No se encontró el pedido " + pedido.getCodigo() + ".", "red");
+                return;
+            }
+        } catch (SQLException e) {
+            pedido.setEstado(estadoAnterior);
+            mostrar("No fue posible actualizar el estado.", "red");
+            e.printStackTrace();
+            return;
+        }
+
+        if (cargarPedidos()) {
+            seleccionar(pedido.getCodigo());
+            mostrar(pedido.getCodigo() + " (" + pedido.getTipo() + ") ahora está " + pedido.getEstado() + ".", "green");
+        }
+    }
+
+    // Deja seleccionada la fila del pedido indicado
+    private void seleccionar(String codigo) {
+        for (Pedido pedido : pedidos) {
+            if (pedido.getCodigo().equals(codigo)) {
+                tblPedidos.getSelectionModel().select(pedido);
+                return;
+            }
+        }
+    }
+
     private boolean cargarPedidos() {
         try {
             pedidos.setAll(repository.buscarTodos());
@@ -184,6 +233,7 @@ public class MainController {
         txtCodigo.clear();
         cmbSabor.setValue(null);
         txtObservaciones.clear();
+        cmbEstado.setValue(Pedido.ESTADOS.get(0));
         txtRut.clear();
         txtNombreCliente.clear();
         txtTelefono.clear();
