@@ -86,6 +86,16 @@ public class PedidoDao {
         }
     }
 
+    public boolean actualizarEstado(String codigo, String estado) throws SQLException {
+        String sql = "UPDATE pedido SET estado = ? WHERE codigo = ?";
+        try (Connection conexion = conexionBD.obtenerConexion();
+             PreparedStatement sentencia = conexion.prepareStatement(sql)) {
+            sentencia.setString(1, estado);
+            sentencia.setString(2, codigo);
+            return sentencia.executeUpdate() > 0;
+        }
+    }
+
     private void guardarCliente(Connection conexion, Cliente cliente) throws SQLException {
         String sql = "INSERT INTO cliente (rut, nombre_completo, telefono) VALUES (?, ?, ?) "
                 + "ON DUPLICATE KEY UPDATE nombre_completo = ?, telefono = ?";
