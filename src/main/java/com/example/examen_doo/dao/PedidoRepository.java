@@ -20,4 +20,8 @@ public class PedidoRepository {
     public boolean eliminar(String codigo) throws SQLException {
         return pedidoDao.eliminar(codigo);
     }
+
+    public boolean actualizarEstado(String codigo, String estado) throws SQLException {
+        return pedidoDao.actualizarEstado(codigo, estado);
+    }
 }
