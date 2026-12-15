@@ -1,0 +1,50 @@
+/* Hoja de estilos de la aplicación (tema de pastelería) */
+
+.root {
+    -fx-background-color: #FFF8F0;
+}
+
+.titulo {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #7B3F2A;
+}
+
+.button {
+    -fx-background-color: #D98BA3;
+    -fx-text-fill: white;
+}
+
+#btnEliminar {
+    -fx-background-color: #A94442;
+}
+
+.table-view .column-header-background,
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: #7B3F2A;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+}
+
+.mensaje-exito {
+    -fx-text-fill: #2E7D32;
+    -fx-font-weight: bold;
+}
+
+.mensaje-error {
+    -fx-text-fill: #C62828;
+    -fx-font-weight: bold;
+}
+
+.mensaje-aviso {
+    -fx-text-fill: #B26A00;
+    -fx-font-weight: bold;
+}
+
+.resumen {
+    -fx-text-fill: #7B3F2A;
+    -fx-font-weight: bold;
+}
