@@ -20,12 +20,14 @@
     </HBox>
     <TableView fx:id="tblPedidos" VBox.vgrow="ALWAYS">
         <columns>
-            <TableColumn fx:id="colCodigo" prefWidth="90.0" text="Código" />
-            <TableColumn fx:id="colTipo" prefWidth="100.0" text="Tipo" />
-            <TableColumn fx:id="colCliente" prefWidth="290.0" text="Cliente" />
-            <TableColumn fx:id="colSabor" prefWidth="130.0" text="Sabor" />
-            <TableColumn fx:id="colEstado" prefWidth="150.0" text="Estado" />
-            <TableColumn fx:id="colPrecio" prefWidth="140.0" text="Precio" />
+            <TableColumn fx:id="colCodigo" prefWidth="80.0" text="Código" />
+            <TableColumn fx:id="colTipo" prefWidth="80.0" text="Tipo" />
+            <TableColumn fx:id="colCliente" prefWidth="150.0" text="Cliente" />
+            <TableColumn fx:id="colSabor" prefWidth="90.0" text="Sabor" />
+            <TableColumn fx:id="colDetalle" prefWidth="230.0" text="Detalle" />
+            <TableColumn fx:id="colEstado" prefWidth="120.0" text="Estado" />
+            <TableColumn fx:id="colPrecio" prefWidth="90.0" text="Precio" />
+            <TableColumn fx:id="colRefrigeracion" prefWidth="100.0" text="Refrigeración" />
         </columns>
     </TableView>
     <HBox spacing="10.0">
@@ -34,5 +36,6 @@
         <Button fx:id="btnEliminar" onAction="#eliminar" text="Eliminar" />
         <Button fx:id="btnAvanzarEstado" onAction="#avanzarEstado" text="Avanzar estado" />
     </HBox>
+    <Label fx:id="lblResumenCliente" styleClass="resumen" />
     <Label fx:id="lblMensaje" minHeight="24.0" wrapText="true" />
 </VBox>

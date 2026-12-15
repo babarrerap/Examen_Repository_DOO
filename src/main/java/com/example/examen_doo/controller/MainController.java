@@ -38,6 +38,9 @@ public class MainController {
     @FXML private TableColumn<Pedido, String> colEstado;
     @FXML private TableColumn<Pedido, String> colPrecio;
     @FXML private Label lblMensaje;
+    @FXML private TableColumn<Pedido, String> colRefrigeracion;
+    @FXML private TableColumn<Pedido, String> colDetalle;
+    @FXML private Label lblResumenCliente;
 
     private final PedidoRepository repository;
     private ObservableList<Pedido> pedidos = FXCollections.observableArrayList();
@@ -57,11 +60,15 @@ public class MainController {
                 datos -> new SimpleStringProperty(datos.getValue().getCliente().getNombreCompleto()));
         colPrecio.setCellValueFactory(
                 datos -> new SimpleStringProperty(precio(datos.getValue())));
+        colRefrigeracion.setCellValueFactory(new PropertyValueFactory<>("refrigeracion"));
+        colDetalle.setCellValueFactory(new PropertyValueFactory<>("detalle"));
 
         // La tabla muestra la lista filtrada por la búsqueda; SortedList permite ordenar al hacer clic en las columnas
         SortedList<Pedido> ordenados = new SortedList<>(filtrados);
         ordenados.comparatorProperty().bind(tblPedidos.comparatorProperty());
         tblPedidos.setItems(ordenados);
+        tblPedidos.getSelectionModel().selectedItemProperty()
+                .addListener((o, anterior, pedido) -> mostrarResumenCliente(pedido));
         txtBuscar.textProperty().addListener((o, anterior, texto) -> filtrar(texto));
 
         cargarPedidos();
@@ -243,5 +250,16 @@ public class MainController {
 
     private String precio(Pedido pedido) {
         return "$" + String.format("%,d", pedido.getPrecioFinal()).replace(',', '.');
+    }
+
+    private void mostrarResumenCliente(Pedido pedido) {
+        if (pedido == null) {
+            lblResumenCliente.setText("");
+            return;
+        }
+        Cliente cliente = pedido.getCliente();
+        lblResumenCliente.setText("Cliente: " + cliente.getNombreCompleto()
+                + "  |  Pedidos: " + cliente.getPedidos().size()
+                + "  |  Total: $" + String.format("%,d", cliente.calcularTotal()).replace(',', '.'));
     }
 }

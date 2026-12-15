@@ -63,6 +63,15 @@ public class Cupcake extends Pedido implements Refrigerable{
     }
 
     @Override
+    public String getDetalle() {
+        String detalle = unidades + " unidades, cobertura " + cobertura.toLowerCase();
+        if (conRelleno) {
+            detalle += ", con relleno";
+        }
+        return detalle;
+    }
+
+    @Override
     public boolean requiereRefrigeracion() {
         return !cobertura.equals("Fondant");
     }

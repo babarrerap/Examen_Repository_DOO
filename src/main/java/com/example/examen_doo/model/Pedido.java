@@ -33,6 +33,8 @@ public abstract class Pedido {
 
     public abstract String getTipo();
 
+    public abstract String getDetalle();
+
     // Descuento
     public int calcularPrecio(int porcentajeDescuento) {
         if (porcentajeDescuento < 0 || porcentajeDescuento > 100) {
@@ -47,6 +49,13 @@ public abstract class Pedido {
             return calcularPrecio(DESCUENTO_CUPON);
         }
         return calcularPrecio();
+    }
+
+    public String getRefrigeracion() {
+        if (this instanceof Refrigerable && ((Refrigerable) this).requiereRefrigeracion()) {
+            return "Sí";
+        }
+        return "No";
     }
 
     public void avanzarEstado() {

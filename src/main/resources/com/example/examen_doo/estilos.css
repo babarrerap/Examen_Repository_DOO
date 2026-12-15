@@ -43,3 +43,8 @@
     -fx-text-fill: #B26A00;
     -fx-font-weight: bold;
 }
+
+.resumen {
+    -fx-text-fill: #7B3F2A;
+    -fx-font-weight: bold;
+}

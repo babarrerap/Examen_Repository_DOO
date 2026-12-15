@@ -62,6 +62,15 @@ public class Torta extends Pedido implements Refrigerable{
     }
 
     @Override
+    public String getDetalle() {
+        String detalle = porciones + " porciones, relleno " + relleno.toLowerCase();
+        if (decoracionPersonalizada) {
+            detalle += ", con decoración";
+        }
+        return detalle;
+    }
+
+    @Override
     public boolean requiereRefrigeracion() {
         return relleno.equals("Crema pastelera") || relleno.equals("Frambuesa");
     }
